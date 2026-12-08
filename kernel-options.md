@@ -1,3 +1,5 @@
+# Polku /efi/loader/entries
+
 # disabloi tietyt prosessorin turvatoimet.. riskialtis, mutta vähän tehii lisää
 mitigations=off
 
