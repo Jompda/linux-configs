@@ -191,10 +191,10 @@ end
 for i = 1, 10 do
 	local key = tostring(i % 10)
 	hl.bind(mod .. " + " .. key, hl.dsp.focus({ workspace = i }))
-	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, silent = true }))
+	hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i, follow = false }))
 
 	hl.bind(mod2 .. " + " .. key, hl.dsp.focus({ workspace = i + 10 }))
-	hl.bind(mod2 .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i + 10, silent = true }))
+	hl.bind(mod2 .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i + 10, follow = false }))
 end
 
 -- Scroll through workspaces
