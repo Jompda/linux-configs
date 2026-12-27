@@ -1,10 +1,9 @@
 #!/bin/bash
 set -e
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 NVIM_CONFIG_DIR="$HOME/.config/nvim"
 
-echo "Creating nvim-kickstart diff"
+echo "Creating nvim diff"
 cd "$NVIM_CONFIG_DIR"
-git diff >"${SCRIPT_DIR}/nvim-kickstart-patch.diff"
-
+git diff >"${SCRIPT_DIR}/nvim-patch.diff"

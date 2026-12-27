@@ -1,33 +1,34 @@
 #!/bin/bash
 set -e
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 NVIM_CONFIG_DIR="$HOME/.config/nvim"
 "$SCRIPT_DIR"/../../bin/pkg-install nvim --package neovim
 "$SCRIPT_DIR"/../../bin/pkg-install nodejs
 "$SCRIPT_DIR"/../../bin/pkg-install npm
 if ! 2>/dev/null 1>&2 npm list -g tree-sitter-cli; then
-    sudo npm install -g tree-sitter-cli # for LaTeX support
+  sudo npm install -g tree-sitter-cli # for LaTeX support
 fi
 
-echo "Setting up nvim-kickstart"
+echo "Setting up nvim"
 if [[ ! -d "$NVIM_CONFIG_DIR" ]]; then
-    mkdir -p "$NVIM_CONFIG_DIR" && cd "$NVIM_CONFIG_DIR"
-    git clone https://github.com/nvim-lua/kickstart.nvim.git .
-    git checkout 5bdde24df
+  mkdir -p "$NVIM_CONFIG_DIR" && cd "$NVIM_CONFIG_DIR"
+  #git clone https://github.com/nvim-lua/kickstart.nvim.git .
+  git clone https://github.com/LazyVim/starter .
+  #git checkout 5bdde24df
+  git checkout 803bc181d7c0d6d5eeba9274d9be49b287294d99
 else
-    if "$SCRIPT_DIR/../../bin/prompt-yn" "Do you want to git reset --hard $NVIM_CONFIG_DIR?"; then
-        cd "$NVIM_CONFIG_DIR"
-        git reset --hard
-        git checkout 5bdde24df
-    else
-        echo ":$0 error: Can't put configs over existing configs. Exiting.."
-        exit 0
-    fi
+  if "$SCRIPT_DIR/../../bin/prompt-yn" "Do you want to git reset --hard $NVIM_CONFIG_DIR?"; then
+    cd "$NVIM_CONFIG_DIR"
+    git reset --hard
+    git checkout 803bc181d7c0d6d5eeba9274d9be49b287294d99
+  else
+    echo ":$0 error: Can't put configs over existing configs. Exiting.."
+    exit 0
+  fi
 fi
 
-echo "Patching nvim-kickstart"
+echo "Patching nvim repo"
 # patch created with git diff >filename.patch
-git apply "$SCRIPT_DIR"/nvim-kickstart-patch.diff
-echo "nvim-kickstart setup complete."
-
+git apply "$SCRIPT_DIR"/nvim-patch.diff
+echo "nvim setup complete."

@@ -1,0 +1,36 @@
+diff --git a/lua/config/lazy.lua b/lua/config/lazy.lua
+index d73bfa1..2d1c81e 100644
+--- a/lua/config/lazy.lua
++++ b/lua/config/lazy.lua
+@@ -30,7 +30,7 @@ require("lazy").setup({
+     version = false, -- always use the latest git commit
+     -- version = "*", -- try installing the latest stable version for plugins that support semver
+   },
+-  install = { colorscheme = { "tokyonight", "habamax" } },
++  --install = { colorscheme = { "tokyonight", "habamax" } },
+   checker = {
+     enabled = true, -- check for plugin updates periodically
+     notify = false, -- notify on update
+diff --git a/lua/config/options.lua b/lua/config/options.lua
+index 3ea1454..32e2959 100644
+--- a/lua/config/options.lua
++++ b/lua/config/options.lua
+@@ -1,3 +1,5 @@
+ -- Options are automatically loaded before lazy.nvim startup
+ -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
+ -- Add any additional options here
++vim.opt.background = "light"
++vim.cmd.set("background=light")
+diff --git a/lua/plugins/example.lua b/lua/plugins/example.lua
+index 17f53d6..5f16325 100644
+--- a/lua/plugins/example.lua
++++ b/lua/plugins/example.lua
+@@ -16,7 +16,7 @@ return {
+   {
+     "LazyVim/LazyVim",
+     opts = {
+-      colorscheme = "gruvbox",
++      colorscheme = function() end,
+     },
+   },
+ 
