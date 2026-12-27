@@ -6,4 +6,6 @@ NVIM_CONFIG_DIR="$HOME/.config/nvim"
 
 echo "Creating nvim diff"
 cd "$NVIM_CONFIG_DIR"
-git diff >"${SCRIPT_DIR}/nvim-patch.diff"
+# Funny business to the the untracked files included in the patch
+git add -N .
+git diff -p >"${SCRIPT_DIR}/nvim-patch.diff"

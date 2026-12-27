@@ -1,3 +1,20 @@
+diff --git a/lazyvim.json b/lazyvim.json
+new file mode 100644
+index 0000000..4cde95b
+--- /dev/null
++++ b/lazyvim.json
+@@ -0,0 +1,10 @@
++{
++  "extras": [
++
++  ],
++  "install_version": 8,
++  "news": {
++    "NEWS.md": "12201"
++  },
++  "version": 8
++}
+\ No newline at end of file
 diff --git a/lua/config/lazy.lua b/lua/config/lazy.lua
 index d73bfa1..2d1c81e 100644
 --- a/lua/config/lazy.lua
@@ -21,6 +38,18 @@ index 3ea1454..32e2959 100644
  -- Add any additional options here
 +vim.opt.background = "light"
 +vim.cmd.set("background=light")
+diff --git a/lua/plugins/colorscheme.lua b/lua/plugins/colorscheme.lua
+new file mode 100644
+index 0000000..9b763fe
+--- /dev/null
++++ b/lua/plugins/colorscheme.lua
+@@ -0,0 +1,6 @@
++return {
++  "LazyVim/LazyVim",
++  opts = {
++    colorscheme = function() end, -- no colorscheme
++  },
++}
 diff --git a/lua/plugins/example.lua b/lua/plugins/example.lua
 index 17f53d6..5f16325 100644
 --- a/lua/plugins/example.lua
@@ -34,3 +63,30 @@ index 17f53d6..5f16325 100644
      },
    },
  
+diff --git a/lua/plugins/treesitter.lua b/lua/plugins/treesitter.lua
+new file mode 100644
+index 0000000..42164fb
+--- /dev/null
++++ b/lua/plugins/treesitter.lua
+@@ -0,0 +1,21 @@
++return {
++  "nvim-treesitter/nvim-treesitter",
++  opts = {
++    ensure_installed = {
++      "bash",
++      "html",
++      "javascript",
++      "json",
++      "lua",
++      "markdown",
++      "markdown_inline",
++      "python",
++      "query",
++      "regex",
++      "tsx",
++      "typescript",
++      "vim",
++      "yaml",
++    },
++  },
++}
