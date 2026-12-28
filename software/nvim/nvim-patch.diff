@@ -63,6 +63,16 @@ index 17f53d6..5f16325 100644
      },
    },
  
+diff --git a/lua/plugins/lspconfig.lua b/lua/plugins/lspconfig.lua
+new file mode 100644
+index 0000000..263a4b4
+--- /dev/null
++++ b/lua/plugins/lspconfig.lua
+@@ -0,0 +1,4 @@
++return {
++  "neovim/nvim-lspconfig",
++  opts = { autoformat = false },
++}
 diff --git a/lua/plugins/treesitter.lua b/lua/plugins/treesitter.lua
 new file mode 100644
 index 0000000..42164fb
