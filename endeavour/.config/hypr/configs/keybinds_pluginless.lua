@@ -13,13 +13,13 @@ hl.bind(mod .. " + plus", hl.dsp.exec_cmd(script_dir .. "/bindhelper"))
 
 -- Gamemode submap
 local submap_id = "4321"
-hl.bind("Control_R + p", function()
-	hl.exec_cmd("notify-send -r " .. submap_id .. ' "Hyprland - submap" "gamemode"')
+hl.bind(mod .. " + " .. mod2 .. " + p", function()
+	hl.dispatch(hl.dsp.exec_cmd("notify-send -r " .. tostring(submap_id) .. ' "Hyprland - submap" "gamemode"'))
 	hl.dispatch(hl.dsp.submap("gamemode"))
 end)
 
 hl.define_submap("gamemode", function()
-	hl.bind("Control_R + p", function()
+	hl.bind(mod .. " + " .. mod2 .. " + p", function()
 		hl.exec_cmd("notify-send -r " .. submap_id .. ' "Hyprland - submap" "reset"')
 		hl.dispatch(hl.dsp.submap("reset"))
 	end)
