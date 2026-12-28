@@ -5,7 +5,7 @@ set -e
 # NOTE: Following changes are not automated:
 # themes for xfce4-terminal and firefox, installation of additional eos background images
 
-SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)
+SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &>/dev/null && pwd)
 SOFTWARE="$SCRIPT_DIR/../software"
 BIN_DIR="$SCRIPT_DIR/../bin"
 CLEAN=false # Reserved for future use
@@ -22,20 +22,31 @@ eval set -- "$PARSED"
 
 while true; do
   case "$1" in
-    --clean) CLEAN=true; shift ;;
-    --confs) CONFIGS_ONLY=true; shift ;;
-    --hypr-plugins) HYPR_PLUGINS=true; shift ;;
-    --gestures) GESTURES=true; shift ;;
-    # -- signals end of optional arguments
-    --) shift; break ;;
-    *) echo "wow, something went wrong"; exit 1 ;;
+  --clean)
+    CLEAN=true; shift
+    ;;
+  --confs)
+    CONFIGS_ONLY=true; shift
+    ;;
+  --hypr-plugins)
+    HYPR_PLUGINS=true; shift
+    ;;
+  --gestures)
+    GESTURES=true; shift
+    ;;
+  # -- signals end of optional arguments
+  --)
+    shift; break
+    ;;
+  *)
+    echo "wow, something went wrong"; exit 1
+    ;;
   esac
 done
 #echo "CLEAN:$CLEAN"
 
 # handle positional arguments
 #echo "POSITIONAL_ARGUMENTS:$@"
-
 
 install() {
   echo "Installing prerequisites"
@@ -55,7 +66,6 @@ install() {
     "sudo pacman -Sy --needed git base-devel && git clone https://aur.archlinux.org/yay.git && cd yay && makepkg -si" \
     "cd .. && rm -rf yay" # cleanup
   echo "Prerequisites are installed"
-
 
   # NOTE: expecting EndeavourOS to install a lot of essential software
   # desktop environments
@@ -86,7 +96,6 @@ install() {
   "$SOFTWARE/ohmyzsh/install"
   "$SOFTWARE/zathura/install"
   echo "Done additional software"
-
 
   if $GESTURES; then
     "$BIN_DIR/pkg-install" wmctrl
@@ -119,7 +128,7 @@ install_i3() {
   echo "Installing xorg i3 environment"
   "$BIN_DIR/pkg-install" i3
   "$BIN_DIR/pkg-install" xbacklight --package acpilight # required for amd drivers to control brightness
-  "$BIN_DIR/pkg-install" picom # compositor
+  "$BIN_DIR/pkg-install" picom                          # compositor
   "$BIN_DIR/pkg-install" unclutter
   "$BIN_DIR/pkg-install" autotiling
   #"$BIN_DIR/pkg-install" rofimoji
@@ -162,7 +171,7 @@ install_i3() {
 
   if [[ ! -d $I3BC_DIR/.git ]]; then
     setup_i3blocks_contrib_git
-  elif ! 2>/dev/null 1>&2 diff $SCRIPT_DIR/i3blocks-contrib-checkout $I3BC_DIR/.git/info/sparse-checkout ; then
+  elif ! 2>/dev/null 1>&2 diff $SCRIPT_DIR/i3blocks-contrib-checkout $I3BC_DIR/.git/info/sparse-checkout; then
     rm -rf $I3BC_DIR
     setup_i3blocks_contrib_git
   else
@@ -207,6 +216,9 @@ install_hyprland() {
   # wayland color picker
   "$BIN_DIR/pkg-install" hyprpicker
 
+  # X11 root display privileges
+  "$BIN_DIR/pkg-install" xorg-xhost
+
   # hyprland plugins
   # TODO: first install hyprpm update -f
   "$BIN_DIR/pkg-install" hyprpm # package manager
@@ -227,18 +239,17 @@ install_hyprland() {
   echo "Done installing wayland hyprland environment"
 }
 
-
 install_kde() {
   "$BIN_DIR/pkg-install" plasma-desktop
   "$BIN_DIR/pkg-install" plasma-login-manager # TODO
   "$BIN_DIR/pkg-install" xdg-desktop-portal-kde
-  "$BIN_DIR/pkg-install" libkscreen # for wayland primary screen
-  "$BIN_DIR/pkg-install" kscreen # display options
-  "$BIN_DIR/pkg-install" kdf # disk usage things
-  "$BIN_DIR/pkg-install" ksystemlog # log inspector
-  "$BIN_DIR/pkg-install" kjournald # journal manager
+  "$BIN_DIR/pkg-install" libkscreen   # for wayland primary screen
+  "$BIN_DIR/pkg-install" kscreen      # display options
+  "$BIN_DIR/pkg-install" kdf          # disk usage things
+  "$BIN_DIR/pkg-install" ksystemlog   # log inspector
+  "$BIN_DIR/pkg-install" kjournald    # journal manager
   "$BIN_DIR/pkg-install" systemdgenie # systemd management tool
-  "$BIN_DIR/pkg-install" plasma-pa # sound applet
+  "$BIN_DIR/pkg-install" plasma-pa    # sound applet
   "$BIN_DIR/pkg-install" kwalletmanager
   "$BIN_DIR/pkg-install" kinfocenter
   "$BIN_DIR/pkg-install" plasma-systemmonitor
@@ -256,18 +267,15 @@ install_kde() {
   # kscreen-doctor output.”DP-3 a6246649-c1e1-4057-ba14-ec42b5dc441d”.primary
 }
 
-
 syncfiles_install() {
   cd $SCRIPT_DIR
   $SCRIPT_DIR/syncfiles -i -r .
   chmod +x ~/.xsession # .xsession needs to be executable
 }
 
-
 syncfiles_install
-if ! $CONFIGS_ONLY ; then
+if ! $CONFIGS_ONLY; then
   install
 fi
 
 echo "DONE!"
-
