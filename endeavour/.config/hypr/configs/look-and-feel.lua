@@ -64,3 +64,8 @@ hl.window_rule({
 	monitor = wm_dp1,
 	workspace = 10,
 })
+
+hl.window_rule({
+	match = { class = "org.kde.yakuake" },
+	float = true,
+})
